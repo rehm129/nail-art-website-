@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - NailArt Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fef6f6 0%, #fef0f0 50%, #fde8e8 100%),
+                url('./assets/images/gallery/nail_art_1.png'),
+                url('./assets/images/gallery/nail_art_2.png');
+            background-size: cover, 200px, 200px;
+            background-position: center, 10% 20%, 90% 80%;
+            background-repeat: no-repeat, no-repeat, no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #2b2b2b;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(254, 246, 246, 0.9) 0%, rgba(254, 240, 240, 0.9) 50%, rgba(253, 232, 232, 0.9) 100%);
+            z-index: -1;
+        }
+        
+        /* Modern Navbar Styles */
+        .wishlist-navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(212, 165, 165, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(212, 165, 165, 0.2);
+        }
+        
+        .wishlist-navbar .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c89090 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .wishlist-navbar .nav-link {
+            color: #2b2b2b !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 8px 16px !important;
+        }
+        
+        .wishlist-navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c89090 100%);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .wishlist-navbar .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .wishlist-navbar .nav-link:hover {
+            color: #d4a5a5 !important;
+        }
+        
+        .wishlist-navbar .nav-icon {
+            position: relative;
+            padding: 8px 12px;
+            color: #2b2b2b;
+            transition: all 0.3s;
+        }
+        
+        .wishlist-navbar .nav-icon:hover {
+            color: #d4a5a5;
+            transform: translateY(-2px);
+        }
+        
+        .wishlist-navbar .icon-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c89090 100%);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        
+        .wishlist-navbar .nav-icon.active {
+            color: #d4a5a5;
+        }
+        
+        .wishlist-brand-icon {
+            font-size: 1.8rem;
+            color: #d4a5a5;
+        }
+        
+        .wishlist-toggler {
+            background: rgba(212, 165, 165, 0.3);
+            border: 1px solid #d4a5a5;
+        }
+        
+        .wishlist-toggler-icon {
+            filter: invert(1);
+        }
+        
+        .wishlist-hero {
+            background: linear-gradient(135deg, rgba(212, 165, 165, 0.15) 0%, rgba(200, 144, 144, 0.1) 100%);
+            padding: 80px 0 60px;
+            color: #2b2b2b;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+            box-shadow: 0 4px 15px rgba(212, 165, 165, 0.1);
+            border-bottom: 1px solid rgba(212, 165, 165, 0.2);
+        }
+        
+        .wishlist-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .wishlist-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #d4a5a5;
+            animation: fadeInDown 0.6s ease;
+        }
+        
+        .wishlist-hero p {
+            font-size: 1.2rem;
+            color: #666;
+            animation: fadeInUp 0.6s ease 0.2s backwards;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .wishlist-container {
+            padding: 60px 0;
+            min-height: 60vh;
+        }
+        
+        .wishlist-item {
+            background: white;
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(212, 165, 165, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            border: 2px solid rgba(212, 165, 165, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wishlist-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 165, 0.1), transparent);
+            transition: left 0.6s;
+        }
+        
+        .wishlist-item:hover::before {
+            left: 100%;
+        }
+        
+        .wishlist-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(212, 165, 165, 0.3);
+            border-color: rgba(212, 165, 165, 0.4);
+        }
+        
+        .wishlist-item-image {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .wishlist-item:hover .wishlist-item-image {
+            transform: scale(1.05) rotate(2deg);
+        }
+        
+        .wishlist-item-details {
+            flex: 1;
+        }
+        
+        .wishlist-item-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2b2b2b;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        
+        .wishlist-item-price {
+            font-size: 2rem;
+            color: #d4a5a5;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px rgba(232, 141, 159, 0.8);
+        }
+        
+        .wishlist-item-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 18px;
+            background: rgba(212, 165, 165, 0.15);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #d4a5a5;
+            margin-bottom: 15px;
+            border: 1px solid rgba(212, 165, 165, 0.3);
+        }
+        
+        .wishlist-item-category::before {
+            content: '✨';
+            font-size: 0.9em;
+        }
+        
+        .wishlist-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-add-cart {
+            background: linear-gradient(135deg, #e88d9f 0%, #d4a5a5 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(232, 141, 159, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-add-cart:hover {
+            background: linear-gradient(135deg, #ff9eb3 0%, #e88d9f 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(232, 141, 159, 0.6);
+            color: white;
+        }
+        
+        .btn-remove {
+            background: linear-gradient(135deg, #ff4757 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-remove:hover {
+            background: linear-gradient(135deg, #ee5a6f 0%, #dc3545 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+            color: white;
+        }
+        
+        .empty-wishlist {
+            text-align: center;
+            padding: 100px 20px;
+            background: white;
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(212, 165, 165, 0.15);
+            border: 2px solid rgba(212, 165, 165, 0.2);
+        }
+        
+        .empty-wishlist i {
+            font-size: 6rem;
+            background: linear-gradient(135deg, #d4a5a5 0%, #c89090 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .empty-wishlist h3 {
+            color: #2b2b2b;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .empty-wishlist p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .wishlist-stats {
+            background: white;
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            margin-bottom: 50px;
+            border: 2px solid rgba(232, 141, 159, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wishlist-stats::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 165, 165, 0.05) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .stat-item {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e88d9f 0%, #ffa5b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 8px rgba(232, 141, 159, 0.3));
+        }
+        
+        .stat-label {
+            color: #b0b0b0;
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        @media (max-width: 768px) {
+            .wishlist-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .wishlist-item-image {
+                width: 100%;
+                height: 200px;
+            }
+            
+            .wishlist-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg wishlist-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="fas fa-heart wishlist-brand-icon"></i>
+                <span>NailArt Pro</span>
+            </a>
+            <button class="navbar-toggler wishlist-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation menu">
+                <span class="navbar-toggler-icon wishlist-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#shop"><i class="fas fa-shopping-bag me-1"></i>Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#gallery"><i class="fas fa-images me-1"></i>Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about"><i class="fas fa-info-circle me-1"></i>About</a></li>
+                </ul>
+                <div class="nav-icons d-flex gap-3 ms-3">
+                    <a href="wishlist.html" class="nav-icon active" title="Wishlist">
+                        <i class="fas fa-heart"></i>
+                        <span class="icon-badge" id="wishlistBadge">0</span>
+                    </a>
+                    <a href="checkout.html" class="nav-icon" title="Cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="icon-badge" id="cartBadge">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="wishlist-hero">
+        <div class="container">
+            <h1><i class="fas fa-heart me-3"></i>My Wishlist</h1>
+            <p class="lead">Your favorite nail art products and designs</p>
+        </div>
+    </section>
+
+    <!-- Wishlist Content -->
+    <section class="wishlist-container">
+        <div class="container">
+            <!-- Stats -->
+            <div class="wishlist-stats">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalItems">0</div>
+                            <div class="stat-label">Items in Wishlist</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalValue">$0.00</div>
+                            <div class="stat-label">Total Value</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <button type="button" class="btn btn-add-cart" onclick="addAllToCart()">
+                                <i class="fas fa-cart-plus me-2"></i>Add All to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wishlist Items -->
+            <div id="wishlistItems">
+                <div class="empty-wishlist">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>Your wishlist is empty</h3>
+                    <p class="text-muted">Start adding your favorite products!</p>
+                    <a href="index.html#shop" class="btn btn-add-cart mt-3">
+                        <i class="fas fa-shopping-bag me-2"></i>Browse Products
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 NailArt Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load wishlist from localStorage
+        function loadWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('nailartpro_wishlist')) || [];
+            const wishlistItems = document.getElementById('wishlistItems');
+            const totalItems = document.getElementById('totalItems');
+            const totalValue = document.getElementById('totalValue');
+            const wishlistBadge = document.getElementById('wishlistBadge');
+            
+            if (wishlist.length === 0) {
+                wishlistItems.innerHTML = `
+                    <div class="empty-wishlist">
+                        <i class="fas fa-heart-broken"></i>
+                        <h3>Your wishlist is empty</h3>
+                        <p class="text-muted">Start adding your favorite products!</p>
+                        <a href="index.html#shop" class="btn btn-add-cart mt-3">
+                            <i class="fas fa-shopping-bag me-2"></i>Browse Products
+                        </a>
+                    </div>
+                `;
+                totalItems.textContent = '0';
+                totalValue.textContent = '$0.00';
+                wishlistBadge.textContent = '0';
+                return;
+            }
+            
+            // Product image mapping - using front images from hero folder
+            const productImagePaths = {
+                1: './assets/images/hero/front image Rose Gold Luxury Set.png',
+                2: './assets/images/hero/nailio diamonshine frontimage.png',
+                3: './assets/images/hero/Pro Artist Brush Set front image.png',
+                4: './assets/images/hero/UV Gel Base Top Coat front image.png',
+                5: './assets/images/hero/Premium Matte Black Polish front image.png',
+                6: './assets/images/hero/Glitter Collection 6 Pack front image.png',
+                7: './assets/images/hero/Professional Nail Buffer front image.png',
+                8: './assets/images/hero/Cuticle Oil Luxury Bottle front image.png',
+                9: './assets/images/hero/Stamping Plate Set Pro front image.png',
+                10: './assets/images/hero/Metallic Gold Foil front image.png'
+            };
+            
+            let total = 0;
+            wishlistItems.innerHTML = wishlist.map(item => {
+                total += item.price;
+                const imagePath = productImagePaths[item.id] || item.image;
+                return `
+                    <div class="wishlist-item" data-product-id="${item.id}">
+                        <img src="${imagePath}" alt="${item.name}" class="wishlist-item-image">
+                        <div class="wishlist-item-details">
+                            <h3 class="wishlist-item-title">${item.name}</h3>
+                            <span class="wishlist-item-category">${item.category}</span>
+                            <div class="wishlist-item-price">$${item.price.toFixed(2)}</div>
+                            <div class="wishlist-actions">
+                                <button type="button" class="btn-add-cart" onclick="addToCart(${item.id})">
+                                    <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                                </button>
+                                <button type="button" class="btn-remove" onclick="removeFromWishlist(${item.id})">
+                                    <i class="fas fa-trash me-2"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            totalItems.textContent = wishlist.length;
+            totalValue.textContent = `$${total.toFixed(2)}`;
+            wishlistBadge.textContent = wishlist.length;
+        }
+        
+        function removeFromWishlist(productId) {
+            let wishlist = JSON.parse(localStorage.getItem('nailartpro_wishlist')) || [];
+            wishlist = wishlist.filter(item => item.id !== productId);
+            localStorage.setItem('nailartpro_wishlist', JSON.stringify(wishlist));
+            loadWishlist();
+            showToast('Removed from wishlist', 'info');
+        }
+        
+        function addToCart(productId) {
+            const wishlist = JSON.parse(localStorage.getItem('nailartpro_wishlist')) || [];
+            const product = wishlist.find(item => item.id === productId);
+            
+            if (product) {
+                const cart = JSON.parse(localStorage.getItem('nailartpro_cart')) || [];
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({...product, quantity: 1});
+                }
+                
+                localStorage.setItem('nailartpro_cart', JSON.stringify(cart));
+                showToast('Added to cart!', 'success');
+                updateCartBadge();
+            }
+        }
+        
+        function addAllToCart() {
+            const wishlist = JSON.parse(localStorage.getItem('nailartpro_wishlist')) || [];
+            
+            if (wishlist.length === 0) {
+                showToast('Your wishlist is empty', 'warning');
+                return;
+            }
+            
+            const cart = JSON.parse(localStorage.getItem('nailartpro_cart')) || [];
+            
+            wishlist.forEach(product => {
+                const existingItem = cart.find(item => item.id === product.id);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({...product, quantity: 1});
+                }
+            });
+            
+            localStorage.setItem('nailartpro_cart', JSON.stringify(cart));
+            showToast(`Added ${wishlist.length} items to cart!`, 'success');
+            updateCartBadge();
+        }
+        
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('nailartpro_cart')) || [];
+            const cartBadge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartBadge.textContent = totalItems;
+        }
+        
+        function showToast(message, type) {
+            // Simple toast notification
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'info'} position-fixed top-0 start-50 translate-middle-x mt-3`;
+            toast.style.zIndex = '9999';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+        
+        // Initialize on page load
+        loadWishlist();
+        updateCartBadge();
+    </script>
+</body>
+</html>

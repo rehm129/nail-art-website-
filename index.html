@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NailArt Pro - Luxury Nail Art Store</title>
+    <meta name="description" content="Premium nail art products and professional beauty supplies">
+    <meta name="keywords" content="nail art, luxury nails, beauty products">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Loading animation while page loads -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-content">
+            <div class="spinner" id="spinner"></div>
+            <p class="loader-text">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Main navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top navbar-luxury">
+        <div class="container-lg">
+            <!-- Brand logo -->
+            <a class="navbar-brand" href="#home">
+                <img src="./assets/images/navbar/logo.png" alt="Nail Art Gallery" class="logo-image">
+            </a>
+
+            <!-- Mobile menu button -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home" onclick="smoothScrollTo('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#shop" onclick="smoothScrollTo('shop')">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tutorials" onclick="smoothScrollTo('tutorials')">Tutorials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery" onclick="smoothScrollTo('gallery')">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#feedback" onclick="smoothScrollTo('feedback')">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#membership" onclick="smoothScrollTo('membership')">Membership</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" onclick="smoothScrollTo('about')">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" onclick="smoothScrollTo('contact')">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- User action icons -->
+            <div class="navbar-icons">
+                <a href="#" class="nav-icon" title="Search" aria-label="Search" id="searchToggle" onclick="toggleSearch(event)">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="wishlist.html" class="nav-icon" title="Wishlist" aria-label="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-badge" id="wishlistBadge">0</span>
+                </a>
+                <a href="#" class="nav-icon cart-icon" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+                <a href="signin.html" class="nav-icon" title="Profile" aria-label="User profile">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Popup notifications appear here -->
+    <div id="toastContainer" class="toast-container"></div>
+    <!-- Cookie permission banner -->
+    <div id="cookieConsent" class="cookie-consent">
+        <div class="cookie-content">
+            <div class="cookie-icon">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <div class="cookie-text">
+                <h4>We Value Your Privacy</h4>
+                <p>We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies. <a href="cookies-policy.html" target="_blank">Learn more</a></p>
+            </div>
+            <div class="cookie-buttons">
+                <button type="button" class="btn-cookie-accept" onclick="acceptCookies()">Accept All</button>
+                <button type="button" class="btn-cookie-reject" onclick="rejectCookies()">Reject Non-Essential</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product search popup -->
+    <div id="searchModal" class="search-modal">
+        <div class="search-modal-content">
+            <button type="button" class="search-close" onclick="toggleSearch(event)" aria-label="Close search">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="search-header">
+                <h3><i class="fas fa-search me-2"></i>Search Products</h3>
+                <p>Find your perfect nail art products and designs</p>
+            </div>
+            <div class="search-input-wrapper">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search for products, designs, tutorials..." autocomplete="off">
+                <button type="button" class="search-btn" onclick="performSearch()" aria-label="Search products">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Main page content starts -->
+    <main>
+        <!-- Hero banner section -->
+        <section id="home" class="hero-section">
+            <div class="container-lg h-100">
+                <div class="row align-items-center h-100">
+                    <div class="col-lg-6 hero-content">
+                        <h1 class="hero-title">Luxury Nail Art, Elevated</h1>
+                        <p class="hero-subtitle">Discover premium nail designs crafted by artists. Express your beauty with every brushstroke.</p>
+                        <div class="hero-buttons">
+                            <a href="#shop" class="btn btn-primary btn-luxury" onclick="smoothScrollTo('shop'); return false;">Explore Shop</a>
+                            <a href="#gallery" class="btn btn-outline-luxury" onclick="smoothScrollTo('gallery'); return false;">View Gallery</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 hero-image">
+                        <div class="hero-image-wrapper">
+                            <img src="./assets/images/home/nail-art-2688470_1280.jpg" alt="Premium Nail Art" class="hero-banner-img" loading="lazy">
+                            <!-- Backup placeholder -->
+                            <div class="image-placeholder hidden">
+                                <i class="fas fa-palette"></i>
+                                <p>Premium Nail Art</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features section -->
+        <section id="why-us" class="why-us-section">
+            <div class="container-lg">
+                <div class="text-center section-header">
+                    <h2 class="section-title">Why Choose NailArt Pro</h2>
+                    <p class="section-subtitle">We're committed to delivering premium quality and exceptional service</p>
+                </div>
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="why-card">
+                            <div class="why-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <h4>Premium Quality</h4>
+                            <p>Handpicked products from top international brands. Every item meets our luxury standards.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="why-card">
+                            <div class="why-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4>Expert Artists</h4>
+                            <p>Designs created by certified nail artists with years of industry experience and innovation.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="why-card">
+                            <div class="why-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <h4>Trending Styles</h4>
+                            <p>Stay updated with latest nail art trends. New designs added every week from global runways.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="why-card">
+                            <div class="why-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Safe &amp; Certified</h4>
+                            <p>All products are dermatologist-tested and certified. Your health is our priority.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best selling products -->
+        <section id="best-sellers" class="best-sellers-section">
+            <div class="container-lg">
+                <div class="section-header">
+                    <h2 class="section-title">Best Sellers</h2>
+                    <p class="section-subtitle">Most loved by our customers</p>
+                </div>
+                <div class="row g-4">
+                    <!-- Rose Gold Luxury Set product card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="product-card" data-product-id="1" data-category="Nail Polish Sets">
+                            <div class="product-image">
+                                <a href="#">
+                                    <img src="./assets/images/hero/front image Rose Gold Luxury Set.png" alt="Rose Gold Luxury Set" class="product-img" loading="lazy" onerror="this.src='./assets/images/products/placeholder-1.jpg'">
+                                </a>
+                                <span class="best-seller-badge">Best Seller</span>
+                                <div class="product-hover-icons">
+                                    <a href="#" class="hover-icon wishlist-toggle" data-product-id="1" title="Add to Wishlist" aria-label="Add to Wishlist"><i class="far fa-heart"></i></a>
+                                    <a href="#" class="hover-icon quick-view" data-product-id="1" data-bs-toggle="modal" data-bs-target="#productDetailModal" title="Quick View" aria-label="Quick View Product"><i class="fas fa-eye"></i></a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-name">Rose Gold Luxury Set</h5>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">(124 reviews)</span>
+                                </div>
+                                <p class="product-price">$1,299</p>
+                                <button type="button" class="btn btn-sm btn-outline-luxury w-100">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diamond Shine Polish product card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="product-card" data-product-id="2" data-category="Premium Polish">
+                            <div class="product-image">
+                                <a href="#">
+                                    <img src="./assets/images/hero/nailio diamonshine frontimage.png" alt="Diamond Shine Polish" class="product-img" loading="lazy" onerror="this.src='./assets/images/products/placeholder-2.jpg'">
+                                </a>
+                                <span class="best-seller-badge">Best Seller</span>
+                                <div class="product-hover-icons">
+                                    <a href="#" class="hover-icon wishlist-toggle" data-product-id="2" title="Add to Wishlist" aria-label="Add to Wishlist"><i class="far fa-heart"></i></a>
+                                    <a href="#" class="hover-icon quick-view" data-product-id="2" data-bs-toggle="modal" data-bs-target="#productDetailModal" title="Quick View" aria-label="Quick View Product"><i class="fas fa-eye"></i></a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-name">Diamond Shine Polish</h5>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">(98 reviews)</span>
+                                </div>
+                                <p class="product-price">$599</p>
+                                <button type="button" class="btn btn-sm btn-outline-luxury w-100">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pro Artist Brush Set product card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="product-card" data-product-id="3" data-category="Brush Sets">
+                            <div class="product-image">
+                                <a href="#">
+                                    <img src="./assets/images/hero/Pro Artist Brush Set front image.png" alt="Pro Artist Brush Set" class="product-img" loading="lazy" onerror="this.src='./assets/images/products/placeholder-3.jpg'">
+                                </a>
+                                <span class="best-seller-badge">Best Seller</span>
+                                <div class="product-hover-icons">
+                                    <a href="#" class="hover-icon wishlist-toggle" data-product-id="3" title="Add to Wishlist" aria-label="Add to Wishlist"><i class="far fa-heart"></i></a>
+                                    <a href="#" class="hover-icon quick-view" data-product-id="3" data-bs-toggle="modal" data-bs-target="#productDetailModal" title="Quick View" aria-label="Quick View Product"><i class="fas fa-eye"></i></a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-name">Pro Artist Brush Set</h5>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">(156 reviews)</span>
+                                </div>
+                                <p class="product-price">$899</p>
+                                <button type="button" class="btn btn-sm btn-outline-luxury w-100">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop products section -->
+        <section id="shop" class="shop-section">
+            <div class="container-lg">
+                <div class="section-header">
+                    <h2 class="section-title">Shop Our Collection</h2>
+                    <p class="section-subtitle">Curated luxury nail art products for every occasion</p>
+                </div>
+
+                <!-- Product filters -->
+                <div class="row g-3 mb-5">
+                    <div class="col-md-4 col-lg-3">
+                        <label class="filter-label">Category</label>
+                        <select class="form-select form-select-luxury" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="polish">Nail Polish</option>
+                            <option value="gel">Gel Nail Products</option>
+                            <option value="tools">Professional Tools</option>
+                            <option value="art">Art Supplies</option>
+                            <option value="care">Nail Care</option>
+                            <option value="accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <label class="filter-label">Price Range</label>
+                        <input type="range" class="form-range" id="priceRange" min="100" max="5000" value="5000">
+                        <small class="price-display">$100 - $<span id="priceValue">5000</span></small>
+                    </div>
+                    <div class="col-md-4 col-lg-3">
+                        <label class="filter-label">Sort By</label>
+                        <select class="form-select form-select-luxury" id="sortFilter">
+                            <option value="popular">Most Popular</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products grid layout -->
+                <div class="row g-4" id="productsGrid">
+                    <!-- Products load here via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Product quick view popup -->
+        <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content border-0">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title" id="productModalTitle">Premium Product</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-4">
+                            <!-- Product images -->
+                            <div class="col-md-6">
+                                <!-- Main large image -->
+                                <div class="product-gallery-main mb-3">
+                                    <a href="#" id="mainImageLink">
+                                        <img id="mainProductImg" src="./assets/images/hero/front image Rose Gold Luxury Set.png" alt="Product Main Image" class="gallery-main-img" loading="lazy">
+                                    </a>
+                                </div>
+
+                                <!-- Small preview images -->
+                                <div class="product-gallery-thumbnails d-flex gap-2">
+                                    <div class="thumbnail-item cursor-pointer" onclick="updateMainImage(this)" data-image-index="0">
+                                        <a href="#">
+                                            <img src="./assets/images/hero/Rose Gold Luxury Set 1.png" alt="Rose Gold Luxury Set - View 1" class="gallery-thumb-img active" loading="lazy">
+                                        </a>
+                                    </div>
+                                    <div class="thumbnail-item cursor-pointer" onclick="updateMainImage(this)" data-image-index="1">
+                                        <a href="#">
+                                            <img src="./assets/images/hero/Rose Gold Luxury Set image 2.png" alt="Rose Gold Luxury Set - View 2" class="gallery-thumb-img" loading="lazy">
+                                        </a>
+                                    </div>
+                                    <div class="thumbnail-item cursor-pointer" onclick="updateMainImage(this)" data-image-index="2">
+                                        <a href="#">
+                                            <img src="./assets/images/hero/Rose Gold Luxury Set3.png" alt="Rose Gold Luxury Set - View 3" class="gallery-thumb-img" loading="lazy">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Product information -->
+                            <div class="col-md-6">
+                                <h3 class="product-detail-name" id="productDetailName">Premium Nail Polish Shade</h3>
+                                <div class="product-rating mb-3">
+                                    <span class="stars" id="productDetailStars">★★★★★</span>
+                                    <span class="rating-text" id="productDetailReviews">(124 reviews)</span>
+                                </div>
+                                <p class="product-detail-price" id="productDetailPrice">$599</p>
+                                <p class="product-detail-description">Luxurious, long-lasting nail polish with a professional finish. Formulated with premium ingredients for smooth application and vibrant colors that stay true for up to 3 weeks.</p>
+                                <div class="product-details-specs mb-4">
+                                    <p><strong>Finish:</strong> Glossy</p>
+                                    <p><strong>Longevity:</strong> Up to 3 weeks</p>
+                                    <p><strong>Size:</strong> 14ml</p>
+                                </div>
+                                <div class="quantity-selector mb-3">
+                                    <label>Quantity:</label>
+                                    <div class="input-group w-auto">
+                                        <button type="button" class="btn btn-outline-secondary qty-decrease">−</button>
+                                        <input type="number" class="form-control text-center qty-input" id="productQty" value="1" min="1" max="10">
+                                        <button type="button" class="btn btn-outline-secondary qty-increase">+</button>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-3">
+                                    <button type="button" class="btn btn-primary btn-luxury flex-grow-1" id="addToCartBtn">Add to Cart</button>
+                                    <button type="button" class="btn btn-outline-luxury" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top pt-3">
+                        <button type="button" class="btn btn-primary btn-luxury" data-bs-dismiss="modal">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shopping cart sidebar -->
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title">Shopping Cart</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close cart"></button>
+            </div>
+            <div class="offcanvas-body d-flex flex-column">
+                <div id="cartItems" class="cart-items flex-grow-1">
+                    <!-- Cart items appear here -->
+                    <p class="text-muted text-center py-5">Your cart is empty</p>
+                </div>
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="shipping">$0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">$0</span>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-luxury w-100 mt-3" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login popup -->
+        <div class="modal fade" id="loginModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+                <div class="modal-content border-0">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title">Welcome Back</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label class="form-label" for="loginEmail">Email Address</label>
+                                <input type="email" class="form-control" id="loginEmail" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="loginPassword">Password</label>
+                                <input type="password" class="form-control" id="loginPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-luxury w-100">Sign In</button>
+                        </form>
+                        <p class="text-center mt-3">
+                            Don't have an account? <a href="signup.html" class="text-decoration-none">Sign Up</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign up popup -->
+        <div class="modal fade" id="signupModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+                <div class="modal-content border-0">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title">Create Account</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="signupForm">
+                            <div class="mb-3">
+                                <label class="form-label" for="signupName">Full Name</label>
+                                <input type="text" class="form-control" id="signupName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="signupEmail">Email Address</label>
+                                <input type="email" class="form-control" id="signupEmail" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="signupPassword">Password</label>
+                                <input type="password" class="form-control" id="signupPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-luxury w-100">Create Account</button>
+                        </form>
+                        <p class="text-center mt-3">
+                            Already have an account? <a href="signin.html" class="text-decoration-none">Sign In</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved items section -->
+        <section id="wishlist" class="wishlist-section hidden">
+            <div class="container">
+                <div class="section-header mb-5">
+                    <h2 class="section-title">My Wishlist</h2>
+                    <p class="section-subtitle">Your favorite products saved for later</p>
+                </div>
+
+                <div id="wishlistEmpty" class="text-center py-5 wishlist-empty-state">
+                    <i class="far fa-heart wishlist-empty-icon"></i>
+                    <h4 class="mt-4 mb-3">Your Wishlist is Empty</h4>
+                    <p class="text-muted mb-4">Start adding products you love!</p>
+                    <a href="#shop" onclick="navigateTo('shop')" class="btn btn-primary btn-luxury">Browse Products</a>
+                </div>
+
+                <div id="wishlistGrid" class="row g-4">
+                    <!-- Wishlist items load here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- User account dashboard -->
+        <section id="dashboard" class="dashboard-section hidden">
+            <div class="container">
+                <h2 class="section-title mb-5">My Dashboard</h2>
+                <div class="row g-4">
+                    <div class="col-lg-3">
+                        <div class="dashboard-card">
+                            <h5>Total Orders</h5>
+                            <p class="dashboard-stat">8</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="dashboard-card">
+                            <h5>Wishlist Items</h5>
+                            <p class="dashboard-stat">12</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="dashboard-card">
+                            <h5>Total Spent</h5>
+                            <p class="dashboard-stat">$8,450</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="dashboard-card">
+                            <h5>Member Since</h5>
+                            <p class="dashboard-stat">2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-5">
+                    <div class="col-lg-8">
+                        <div class="dashboard-section-card">
+                            <h4 class="mb-4">Recent Orders</h4>
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <span>Order #NAP-2025-001</span>
+                                    <span class="badge bg-success">Delivered</span>
+                                </div>
+                                <p class="order-date">Delivered on 3 Jan 2025</p>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <span>Order #NAP-2024-048</span>
+                                    <span class="badge bg-warning">In Transit</span>
+                                </div>
+                                <p class="order-date">Estimated delivery 7 Jan 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="dashboard-section-card">
+                            <h4 class="mb-4">Quick Actions</h4>
+                            <button type="button" class="btn btn-outline-secondary w-100 mb-2">Edit Profile</button>
+                            <button type="button" class="btn btn-outline-secondary w-100 mb-2" onclick="navigateTo('wishlist')">View Wishlist</button>
+                            <button type="button" class="btn btn-outline-secondary w-100 mb-2">Download Invoice</button>
+                            <button type="button" class="btn btn-outline-danger w-100 mt-3" id="logoutBtn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo gallery section -->
+        <section id="gallery" class="gallery-section">
+            <div class="container-lg">
+                <div class="section-header">
+                    <h2 class="section-title">Nail Art Gallery</h2>
+                    <p class="section-subtitle">Inspiring designs from our creative community</p>
+                </div>
+
+                <!-- Gallery image grid -->
+                <div class="row g-4 mb-5">
+                    <!-- Gallery photo 1 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <img src="./assets/images/gallery/nail_art_1.png" alt="Flower Design" class="gallery-img">
+                                <div class="gallery-overlay">
+                                </div>
+                            </div>
+                            <div class="gallery-likes-display">
+                                <button type="button" class="like-btn" data-gallery-id="1" aria-label="Like this design">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="likes-count" data-gallery-id="1">0</span> likes
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery photo 2 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <img src="./assets/images/gallery/nail_art_2.png" alt="Glitter Design" class="gallery-img">
+                                <div class="gallery-overlay">
+                                </div>
+                            </div>
+                            <div class="gallery-likes-display">
+                                <button type="button" class="like-btn" data-gallery-id="2" aria-label="Like this design">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="likes-count" data-gallery-id="2">0</span> likes
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery photo 3 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <img src="./assets/images/gallery/nail_art_3.png" alt="French Design" class="gallery-img">
+                                <div class="gallery-overlay">
+                                </div>
+                            </div>
+                            <div class="gallery-likes-display">
+                                <button type="button" class="like-btn" data-gallery-id="3" aria-label="Like this design">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="likes-count" data-gallery-id="3">0</span> likes
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery photo 4 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <img src="./assets/images/gallery/nail_art_4.png" alt="Marble Design" class="gallery-img">
+                                <div class="gallery-overlay">
+                                </div>
+                            </div>
+                            <div class="gallery-likes-display">
+                                <button type="button" class="like-btn" data-gallery-id="4" aria-label="Like this design">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="likes-count" data-gallery-id="4">0</span> likes
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery photo 5 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <img src="./assets/images/gallery/nail_art_5.png" alt="Geometric Design" class="gallery-img">
+                                <div class="gallery-overlay">
+                                </div>
+                            </div>
+                            <div class="gallery-likes-display">
+                                <button type="button" class="like-btn" data-gallery-id="5" aria-label="Like this design">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="likes-count" data-gallery-id="5">0</span> likes
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User submitted photo -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="gallery-item">
+                            <div class="gallery-image">
+                                <img src="./assets/images/gallery/nail_art_6.png" alt="Geometric Design" class="gallery-img">
+                                <div class="gallery-overlay">
+                                </div>
+                            </div>
+                            <div class="gallery-likes-display">
+                                <button type="button" class="like-btn" data-gallery-id="6" aria-label="Like this design">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <span class="likes-count" data-gallery-id="6">0</span> likes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit design button -->
+                <div class="text-center mb-5">
+                    <button type="button" class="btn btn-primary btn-luxury btn-lg" data-bs-toggle="modal" data-bs-target="#submitArtModal">
+                        <i class="fas fa-pencil-alt"></i> Submit Your Art
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submit your nail art popup -->
+        <div class="modal fade" id="submitArtModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content submit-art-modal">
+                    <!-- Popup header -->
+                    <div class="submit-art-header">
+                        <div class="header-content">
+                            <div class="header-icon">
+                                <i class="fas fa-sparkles"></i>
+                            </div>
+                            <div class="header-text">
+                                <h5 class="modal-title">Share Your Nail Art</h5>
+                                <p>Showcase your creativity with the world</p>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <div class="header-decoration">
+                            <div class="decoration-circle"></div>
+                            <div class="decoration-circle"></div>
+                            <div class="decoration-circle"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form progress indicator -->
+                    <div class="submit-progress">
+                        <div class="progress-step active" data-step="1">
+                            <div class="step-number">1</div>
+                            <span>Details</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-number">2</div>
+                            <span>Upload</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-number">3</div>
+                            <span>Submit</span>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-body p-4">
+                        <form id="submitArtForm">
+                            <!-- Step 1 - Enter design info -->
+                            <div class="form-section" id="step1">
+                                <div class="section-title">
+                                    <i class="fas fa-palette"></i>
+                                    <span>Design Information</span>
+                                </div>
+                                
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="form-floating custom-floating">
+                                            <input type="text" class="form-control" id="artName" placeholder="Design Name" required maxlength="100">
+                                            <label for="artName">
+                                                <i class="fas fa-paint-brush me-2"></i>Design Name
+                                            </label>
+                                            <div class="char-counter">
+                                                <span id="nameCount">0</span>/100
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating custom-floating">
+                                            <select class="form-select" id="artCategory" required>
+                                                <option value="" selected disabled>Choose category</option>
+                                                <option value="abstract">🎨 Abstract Design</option>
+                                                <option value="floral">🌸 Floral Pattern</option>
+                                                <option value="geometric">📐 Geometric Style</option>
+                                                <option value="glitter">✨ Glitter & Sparkle</option>
+                                                <option value="minimalist">⭕ Minimalist</option>
+                                                <option value="seasonal">🎄 Seasonal Theme</option>
+                                                <option value="artistic">🖌️ Artistic Creation</option>
+                                                <option value="french">🇫🇷 French Tip</option>
+                                                <option value="ombre">🌅 Ombre Design</option>
+                                                <option value="other">💫 Other</option>
+                                            </select>
+                                            <label for="artCategory">
+                                                <i class="fas fa-th-large me-2"></i>Category
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-floating custom-floating mt-3">
+                                    <textarea class="form-control" id="artDescription" placeholder="Description" required maxlength="500" style="height: 120px;"></textarea>
+                                    <label for="artDescription">
+                                        <i class="fas fa-align-left me-2"></i>Tell us about your design
+                                    </label>
+                                    <div class="char-counter">
+                                        <span id="descCount">0</span>/500
+                                    </div>
+                                </div>
+                                
+                                <div class="text-end mt-3">
+                                    <button type="button" class="btn btn-next" onclick="goToStep(2)">
+                                        Next Step <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2 - Upload photo -->
+                            <div class="form-section d-none" id="step2">
+                                <div class="section-title">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Upload Your Design</span>
+                                </div>
+                                
+                                <!-- File upload area -->
+                                <div class="upload-zone" id="uploadZone">
+                                    <input type="file" id="artImage" accept="image/jpeg,image/jpg,image/png,image/webp" required hidden>
+                                    <div class="upload-content">
+                                        <div class="upload-icon">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                        </div>
+                                        <h6>Drop your image here</h6>
+                                        <p>or <span class="browse-link">browse files</span></p>
+                                        <small class="text-muted">Supports: JPG, PNG, WEBP (Max 5MB)</small>
+                                    </div>
+                                    <div class="upload-hover">
+                                        <i class="fas fa-plus-circle"></i>
+                                        <span>Release to upload</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Photo preview -->
+                                <div id="imagePreview" class="preview-container" style="display:none;">
+                                    <div class="preview-header">
+                                        <span><i class="fas fa-eye me-2"></i>Preview</span>
+                                        <button type="button" class="btn-remove-img" onclick="removeImage()">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    <div class="preview-image-wrapper">
+                                        <img id="previewImg" src="" alt="Design Preview">
+                                        <div class="preview-overlay">
+                                            <button type="button" class="btn-change-img" onclick="document.getElementById('artImage').click()">
+                                                <i class="fas fa-sync-alt"></i> Change Image
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="file-info">
+                                        <i class="fas fa-file-image"></i>
+                                        <span id="fileName">image.jpg</span>
+                                        <span id="fileSize">2.5 MB</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Photography tips -->
+                                <div class="tips-card">
+                                    <div class="tips-header">
+                                        <i class="fas fa-lightbulb"></i>
+                                        <span>Pro Tips for Great Photos</span>
+                                    </div>
+                                    <ul class="tips-list">
+                                        <li><i class="fas fa-check"></i> Use natural lighting for best results</li>
+                                        <li><i class="fas fa-check"></i> Keep background clean and simple</li>
+                                        <li><i class="fas fa-check"></i> Focus on the nail art details</li>
+                                        <li><i class="fas fa-check"></i> Avoid blurry or dark images</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-prev" onclick="goToStep(1)">
+                                        <i class="fas fa-arrow-left me-2"></i>Back
+                                    </button>
+                                    <button type="button" class="btn btn-next" id="btnToStep3" onclick="goToStep(3)" disabled>
+                                        Next Step <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3 - Review and submit -->
+                            <div class="form-section d-none" id="step3">
+                                <div class="section-title">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Review & Submit</span>
+                                </div>
+                                
+                                <!-- Submission summary -->
+                                <div class="review-card">
+                                    <div class="review-image">
+                                        <img id="reviewImg" src="" alt="Your Design">
+                                    </div>
+                                    <div class="review-details">
+                                        <h6 id="reviewName">Design Name</h6>
+                                        <span class="review-category" id="reviewCategory">
+                                            <i class="fas fa-tag"></i> Category
+                                        </span>
+                                        <p id="reviewDescription">Description goes here...</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Terms agreement -->
+                                <div class="guidelines-check">
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" id="agreeGuidelines" required>
+                                        <span class="checkmark"></span>
+                                        <span class="checkbox-text">
+                                            I confirm this is my original work and agree to the 
+                                            <a href="#" target="_blank">Community Guidelines</a>
+                                        </span>
+                                    </label>
+                                </div>
+                                
+                                <!-- Review process info -->
+                                <div class="info-alert">
+                                    <div class="alert-icon">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <div class="alert-content">
+                                        <strong>What happens next?</strong>
+                                        <p>Your submission will be reviewed by our team within 24-48 hours. Once approved, it will appear in the gallery!</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-prev" onclick="goToStep(2)">
+                                        <i class="fas fa-arrow-left me-2"></i>Back
+                                    </button>
+                                    <button type="submit" class="btn btn-submit-art">
+                                        <i class="fas fa-paper-plane me-2"></i>Submit Design
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View submitted art popup -->
+        <div class="modal fade" id="userArtModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header border-0">
+                        <h5 class="modal-title" id="userArtTitle">Your Design</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div id="userArtContent">
+                            <p class="text-muted">No submission yet. Click "Submit Your Art" to share!</p>
+                        </div>
+                        <p class="text-muted small mt-3" id="userArtDescription"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tutorials section -->
+        <section id="tutorials" class="tutorials-section">
+            <div class="container-lg">
+                <div class="section-header">
+                    <h2 class="section-title">Nail Art Tutorials</h2>
+                    <p class="section-subtitle">Learn professional techniques from our expert artists</p>
+                </div>
+                <div class="row g-4">
+                    <!-- Tutorial video card 1 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="tutorial-card">
+                            <div class="tutorial-image">
+                                <img src="./assets/images/blog/simlynail1.jpg" alt="How to Apply Gel Nails" class="tutorial-img">
+                            </div>
+                            <div class="tutorial-content">
+                                <span class="tutorial-category">Tutorial</span>
+                                <h5 class="tutorial-title">How to apply gel nails step by step for beginners</h5>
+                                <div class="tutorial-buttons">
+                                    <button type="button" class="tutorial-btn tutorial-toggle-btn" data-tutorial-id="1">Read More</button>
+                                    <a href="https://www.youtube.com/watch?v=zgyFldjaP_w" target="_blank" rel="noopener noreferrer" class="tutorial-btn tutorial-watch-btn">Watch Video</a>
+                                </div>
+                                <div class="tutorial-description" id="tutorial-desc-1">
+                                    <p>Learn how to apply gel nails like a professional. This tutorial covers nail preparation, base coat application, gel layering, curing under UV/LED lamp, and finishing techniques for long-lasting shine and durability. Perfect for beginners starting their nail art journey.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutorial video card 2 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="tutorial-card">
+                            <div class="tutorial-image">
+                                <img src="./assets/images/blog/featured2.webp" alt="Trending Nail Designs" class="tutorial-img">
+                            </div>
+                            <div class="tutorial-content">
+                                <span class="tutorial-category">Guide</span>
+                                <h5 class="tutorial-title">Easy nail art designs at home without tools</h5>
+                                <div class="tutorial-buttons">
+                                    <button type="button" class="tutorial-btn tutorial-toggle-btn" data-tutorial-id="2">Read More</button>
+                                    <a href="https://www.youtube.com/shorts/3BAhNgkec0U" target="_blank" rel="noopener noreferrer" class="tutorial-btn tutorial-watch-btn">Watch Video</a>
+                                </div>
+                                <div class="tutorial-description" id="tutorial-desc-2">
+                                    <p>Create beautiful nail art designs at home without professional tools. This tutorial shows easy patterns, color combinations, and simple tricks anyone can follow. Ideal for students and beginners who want salon-style nails at home.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutorial video card 3 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="tutorial-card">
+                            <div class="tutorial-image">
+                                <img src="./assets/images/blog/Snapinsta.app_431680802_412404281408914_7873123526869139712_n_10803333333.webp" alt="DIY Nail Art at Home" class="tutorial-img">
+                            </div>
+                            <div class="tutorial-content">
+                                <span class="tutorial-category">Tutorial</span>
+                                <h5 class="tutorial-title">Trending nail art designs 2025</h5>
+                                <div class="tutorial-buttons">
+                                    <button type="button" class="tutorial-btn tutorial-toggle-btn" data-tutorial-id="3">Read More</button>
+                                    <a href="https://www.youtube.com/shorts/gFiLI3cQtxs" target="_blank" rel="noopener noreferrer" class="tutorial-btn tutorial-watch-btn">Watch Video</a>
+                                </div>
+                                <div class="tutorial-description" id="tutorial-desc-3">
+                                    <p>Discover the latest nail art trends of 2025. From minimalist designs to bold and glamorous looks, this tutorial showcases popular colors, shapes, and styles that are trending worldwide. Stay ahead with modern nail fashion ideas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutorial video card 4 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="tutorial-card">
+                            <div class="tutorial-image">
+                                <img src="./assets/images/blog/luminary_nail_systems4.jpeg" alt="Choosing Nail Colors" class="tutorial-img">
+                            </div>
+                            <div class="tutorial-content">
+                                <span class="tutorial-category">Guide</span>
+                                <h5 class="tutorial-title">Modern french tip nail art tutorial</h5>
+                                <div class="tutorial-buttons">
+                                    <button type="button" class="tutorial-btn tutorial-toggle-btn" data-tutorial-id="4">Read More</button>
+                                    <a href="https://www.youtube.com/shorts/0_i5KSEZgiA" target="_blank" rel="noopener noreferrer" class="tutorial-btn tutorial-watch-btn">Watch Video</a>
+                                </div>
+                                <div class="tutorial-description" id="tutorial-desc-4">
+                                    <p>Learn how to create modern French tip nail designs with a fresh twist. This tutorial explains clean lining, color selection, and finishing techniques to achieve a classy and professional look suitable for all occasions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutorial video card 5 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="tutorial-card">
+                            <div class="tutorial-image">
+                                <img src="./assets/images/blog/@brushedbyb_-768x102555555.jpg" alt="Nail Art Tools" class="tutorial-img">
+                            </div>
+                            <div class="tutorial-content">
+                                <span class="tutorial-category">Tutorial</span>
+                                <h5 class="tutorial-title">Nail art tools and brushes explained</h5>
+                                <div class="tutorial-buttons">
+                                    <button type="button" class="tutorial-btn tutorial-toggle-btn" data-tutorial-id="5">Read More</button>
+                                    <a href="https://www.youtube.com/shorts/X4zGInElml4" target="_blank" rel="noopener noreferrer" class="tutorial-btn tutorial-watch-btn">Watch Video</a>
+                                </div>
+                                <div class="tutorial-description" id="tutorial-desc-5">
+                                    <p>Understand the essential nail art tools and brushes every nail artist should know. This guide explains the use of dotting tools, liners, detail brushes, and stamping tools, helping you choose the right equipment for perfect nail designs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutorial video card 6 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="tutorial-card">
+                            <div class="tutorial-image">
+                                <img src="./assets/images/blog/cute-velvet-magnetic-brown-trendy-simple-nail-art-design6.webp" alt="Advanced Nail Techniques" class="tutorial-img">
+                            </div>
+                            <div class="tutorial-content">
+                                <span class="tutorial-category">Guide</span>
+                                <h5 class="tutorial-title">Advanced nail art techniques step by step</h5>
+                                <div class="tutorial-buttons">
+                                    <button type="button" class="tutorial-btn tutorial-toggle-btn" data-tutorial-id="6">Read More</button>
+                                    <a href="https://www.youtube.com/shorts/7AJ5Mq566Ig" target="_blank" rel="noopener noreferrer" class="tutorial-btn tutorial-watch-btn">Watch Video</a>
+                                </div>
+                                <div class="tutorial-description" id="tutorial-desc-6">
+                                    <p>Take your nail art skills to the next level with advanced techniques. This tutorial covers stamping, freehand designs, 3D nail art, and creative detailing methods used by professional nail artists worldwide.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer reviews section -->
+        <section id="testimonials" class="testimonials-section">
+            <div class="container-lg">
+                <div class="section-header">
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="section-subtitle">Real reviews from our valued customers</p>
+                </div>
+                <div class="row g-4 mt-2">
+                    <!-- Customer review 1 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating mb-3">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-text">"I've been using the Rose Gold Luxury Set for a few months now and I'm genuinely impressed! The formula is so smooth and it really does last weeks without chipping. My friends always ask where I got my nails done!"</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="author-info">
+                                    <h6 class="author-name">Sarah Johnson</h6>
+                                    <p class="author-location">New York, USA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer review 2 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating mb-3">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-text">"As someone who does nails professionally, I'm picky about my tools. These brushes are honestly incredible quality - they hold their shape, don't shed, and give me such precision. Definitely worth the investment!"</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="author-info">
+                                    <h6 class="author-name">Maria Garcia</h6>
+                                    <p class="author-location">Miami, USA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer review 3 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating mb-3">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-text">"I wasn't expecting much when I ordered online, but the shipping was super fast and everything arrived perfectly. The Diamond Shine Polish is even prettier than the photos showed - it catches the light beautifully!"</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="author-info">
+                                    <h6 class="author-name">Emma Wilson</h6>
+                                    <p class="author-location">London, UK</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer review 4 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating mb-3">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-text">"I've been a loyal customer for over a year now and I keep coming back because the quality never disappoints. Plus, they always have the trendiest colors that I can't find anywhere else. My go-to shop for all things nail art!"</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="author-info">
+                                    <h6 class="author-name">Priya Sharma</h6>
+                                    <p class="author-location">Mumbai, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer review 5 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating mb-3">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-text">"I was skeptical about trying gel polishes at home, but this UV Gel Base &amp; Top Coat made such a difference! My manicures now last for weeks and stay glossy. I followed their tutorial and it worked perfectly. So happy I tried it!"</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="author-info">
+                                    <h6 class="author-name">Sophie Chen</h6>
+                                    <p class="author-location">Singapore</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer review 6 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating mb-3">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <p class="testimonial-text">"Their tutorials section is a goldmine! I'm still learning nail art and the step-by-step videos really helped me improve. The products are high quality too - they glide on smoothly and the colors are vibrant. Great combination of education and quality products!"</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="author-info">
+                                    <h6 class="author-name">Lisa Anderson</h6>
+                                    <p class="author-location">Sydney, Australia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership pricing -->
+        <section id="membership" class="membership-section">
+            <div class="container-lg">
+                <div class="section-header">
+                    <h2 class="section-title">Join Our VIP Membership</h2>
+                    <p class="section-subtitle">Exclusive benefits and premium perks for our members</p>
+                </div>
+                <div class="row g-4 mt-2 justify-content-center">
+                    <!-- Free membership -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="membership-card">
+                            <div class="membership-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3 class="membership-title">Basic Member</h3>
+                            <p class="membership-price">Free</p>
+                            <ul class="membership-features">
+                                <li><i class="fas fa-check"></i> Access to all products</li>
+                                <li><i class="fas fa-check"></i> Standard shipping</li>
+                                <li><i class="fas fa-check"></i> Newsletter updates</li>
+                                <li><i class="fas fa-check"></i> Wishlist feature</li>
+                                <li><i class="fas fa-check"></i> Order tracking</li>
+                            </ul>
+                            <button type="button" class="btn btn-outline-luxury w-100" disabled>Current Plan</button>
+                        </div>
+                    </div>
+
+                    <!-- Premium subscription -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="membership-card featured">
+                            <div class="membership-badge">Most Popular</div>
+                            <div class="membership-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h3 class="membership-title">Premium Member</h3>
+                            <p class="membership-price">$19.99<span>/month</span></p>
+                            <ul class="membership-features">
+                                <li><i class="fas fa-check"></i> All Basic benefits</li>
+                                <li><i class="fas fa-check"></i> 15% off all orders</li>
+                                <li><i class="fas fa-check"></i> Free express shipping</li>
+                                <li><i class="fas fa-check"></i> Early access to new products</li>
+                                <li><i class="fas fa-check"></i> Exclusive tutorials</li>
+                                <li><i class="fas fa-check"></i> Priority customer support</li>
+                            </ul>
+                            <button type="button" class="btn btn-luxury w-100" data-bs-toggle="modal" data-bs-target="#membershipPaymentModal" data-plan="Premium" data-price="19.99">Upgrade Now</button>
+                        </div>
+                    </div>
+
+                    <!-- VIP subscription -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="membership-card">
+                            <div class="membership-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <h3 class="membership-title">VIP Member</h3>
+                            <p class="membership-price">$49.99<span>/month</span></p>
+                            <ul class="membership-features">
+                                <li><i class="fas fa-check"></i> All Premium benefits</li>
+                                <li><i class="fas fa-check"></i> 25% off all orders</li>
+                                <li><i class="fas fa-check"></i> Free same-day delivery</li>
+                                <li><i class="fas fa-check"></i> Personal nail artist consultation</li>
+                                <li><i class="fas fa-check"></i> Exclusive VIP events</li>
+                                <li><i class="fas fa-check"></i> Free birthday gift</li>
+                                <li><i class="fas fa-check"></i> Lifetime warranty on tools</li>
+                            </ul>
+                            <button type="button" class="btn btn-luxury w-100" data-bs-toggle="modal" data-bs-target="#membershipPaymentModal" data-plan="VIP" data-price="49.99">Join VIP</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nail care advice section -->
+        <section id="care" class="care-tips-section">
+            <div class="container-lg">
+                <div class="section-header">
+                    <h2 class="section-title">Nail Care Tips</h2>
+                    <p class="section-subtitle">Professional advice for healthy, beautiful nails</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="care-tip-card">
+                            <div class="care-icon">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <h4>Hydration is Key</h4>
+                            <p>Keep your nails and cuticles moisturized daily. Use cuticle oil and hand cream to prevent dryness and brittleness. Proper hydration strengthens nails from the inside out.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="care-tip-card">
+                            <div class="care-icon">
+                                <i class="fas fa-scissors"></i>
+                            </div>
+                            <h4>Regular Trimming</h4>
+                            <p>Trim nails every 2-3 weeks to maintain strength and prevent breakage. Use sharp, clean tools and file gently in one direction for smooth edges.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="care-tip-card">
+                            <div class="care-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <h4>Gentle Care</h4>
+                            <p>Treat your nails gently and avoid using them as tools. Remove polish carefully and give nails rest between applications for optimal health.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="care-tip-card">
+                            <div class="care-icon">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <h4>Healthy Diet</h4>
+                            <p>Nails reflect your overall health. Eat foods rich in biotin, proteins, and vitamins. A balanced diet promotes faster growth and stronger nails.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company information -->
+        <section id="about" class="about-section">
+            <div class="container-lg">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="about-image">
+                            <a href="#gallery" class="about-image-link">
+                                <img src="./assets/images/blog/cute-velvet-magnetic-brown-trendy-simple-nail-art-design6.webp" alt="Premium Nail Art Studio Setup - NailArt Pro" class="about-image-img">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title">About NailArt Pro</h2>
+                        <p class="about-text">Founded in 2022, NailArt Pro emerged from a passion for premium beauty and luxury nail artistry. What started as a small studio has blossomed into a trusted destination for nail enthusiasts and professionals worldwide.</p>
+                        <p class="about-text">We believe that beautiful nails are an extension of your personality and style. Every product we offer is meticulously selected from the finest brands globally, and every design in our collection is crafted with artistic excellence.</p>
+
+                        <div class="about-mission mt-5">
+                            <h5 class="mb-3">Our Mission</h5>
+                            <p>To empower individuals to express themselves through nail art while promoting sustainable beauty practices and supporting talented artists in the nail industry.</p>
+                        </div>
+
+                        <div class="about-values mt-4">
+                            <h5 class="mb-3">Our Values</h5>
+                            <ul class="values-list">
+                                <li><strong>Quality:</strong> Premium products and exceptional service</li>
+                                <li><strong>Innovation:</strong> Staying ahead of global trends</li>
+                                <li><strong>Community:</strong> Supporting artists and customers</li>
+                                <li><strong>Sustainability:</strong> Eco-conscious choices</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback form section -->
+        <section id="feedback" class="feedback-section">
+            <div class="container-lg">
+                <div class="section-header">
+                    <h2 class="section-title">Share Your Feedback</h2>
+                    <p class="section-subtitle">We'd love to hear about your experience with NailArt Pro</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="feedback-form-card">
+                            <form id="feedbackForm">
+                                <!-- Rating stars input -->
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Rate Your Experience *</label>
+                                    <div class="star-rating-input">
+                                        <input type="radio" name="rating" id="star5" value="5" required>
+                                        <label for="star5" title="5 stars">★</label>
+                                        <input type="radio" name="rating" id="star4" value="4">
+                                        <label for="star4" title="4 stars">★</label>
+                                        <input type="radio" name="rating" id="star3" value="3">
+                                        <label for="star3" title="3 stars">★</label>
+                                        <input type="radio" name="rating" id="star2" value="2">
+                                        <label for="star2" title="2 stars">★</label>
+                                        <input type="radio" name="rating" id="star1" value="1">
+                                        <label for="star1" title="1 star">★</label>
+                                    </div>
+                                </div>
+
+                                <!-- Contact details -->
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="feedbackName">Your Name *</label>
+                                        <input type="text" class="form-control" id="feedbackName" placeholder="Enter your full name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="feedbackEmail">Email Address *</label>
+                                        <input type="email" class="form-control" id="feedbackEmail" placeholder="your.email@example.com" required>
+                                    </div>
+                                </div>
+
+                                <!-- Product dropdown -->
+                                <div class="mb-4">
+                                    <label class="form-label" for="feedbackProduct">What did you purchase? *</label>
+                                    <select class="form-select" id="feedbackProduct" required>
+                                        <option value="" disabled selected>Select a product or service</option>
+                                        <option value="Rose Gold Luxury Set">Rose Gold Luxury Set</option>
+                                        <option value="Diamond Shine Polish">Diamond Shine Polish</option>
+                                        <option value="Pro Artist Brush Set">Pro Artist Brush Set</option>
+                                        <option value="UV Gel Base &amp; Top Coat">UV Gel Base &amp; Top Coat</option>
+                                        <option value="Premium Matte Black Polish">Premium Matte Black Polish</option>
+                                        <option value="Glitter Collection">Glitter Collection</option>
+                                        <option value="Professional Nail Buffer">Professional Nail Buffer</option>
+                                        <option value="Cuticle Oil Luxury Bottle">Cuticle Oil Luxury Bottle</option>
+                                        <option value="Stamping Plate Set Pro">Stamping Plate Set Pro</option>
+                                        <option value="Metallic Gold Foil">Metallic Gold Foil</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <!-- Feedback type options -->
+                                <div class="mb-4">
+                                    <label class="form-label">Feedback Type *</label>
+                                    <div class="feedback-type-options" id="feedbackType">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="feedbackType" id="typeProduct" value="Product Quality" required>
+                                            <label class="form-check-label" for="typeProduct">Product Quality</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="feedbackType" id="typeService" value="Customer Service">
+                                            <label class="form-check-label" for="typeService">Customer Service</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="feedbackType" id="typeShipping" value="Shipping &amp; Delivery">
+                                            <label class="form-check-label" for="typeShipping">Shipping &amp; Delivery</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="feedbackType" id="typeWebsite" value="Website Experience">
+                                            <label class="form-check-label" for="typeWebsite">Website Experience</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="feedbackType" id="typeOther" value="Other">
+                                            <label class="form-check-label" for="typeOther">Other</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Comments textarea -->
+                                <div class="mb-4">
+                                    <label class="form-label" for="feedbackMessage">Your Feedback *</label>
+                                    <textarea class="form-control" id="feedbackMessage" rows="5" placeholder="Tell us about your experience with NailArt Pro. What did you love? What could we improve?" required></textarea>
+                                    <small class="form-text text-muted">Minimum 20 characters</small>
+                                </div>
+
+                                <!-- Recommendation option -->
+                                <div class="mb-4">
+                                    <label class="form-label">Would you recommend NailArt Pro to others? *</label>
+                                    <div class="recommend-options">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="recommend" id="recommendYes" value="Yes" required>
+                                            <label class="form-check-label" for="recommendYes">
+                                                <i class="fas fa-thumbs-up text-success me-2"></i>Yes, definitely!
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="recommend" id="recommendMaybe" value="Maybe">
+                                            <label class="form-check-label" for="recommendMaybe">
+                                                <i class="fas fa-hand-point-right text-warning me-2"></i>Maybe
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="recommend" id="recommendNo" value="No">
+                                            <label class="form-check-label" for="recommendNo">
+                                                <i class="fas fa-thumbs-down text-danger me-2"></i>No, not really
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Publication permission -->
+                                <div class="mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="allowPublication">
+                                        <label class="form-check-label" for="allowPublication">
+                                            I allow NailArt Pro to publish my review on the website (your email will remain private)
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Form submit button -->
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-luxury btn-lg px-5">
+                                        <i class="fas fa-paper-plane me-2" aria-hidden="true"></i>Submit Feedback
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Thank you message -->
+                            <div id="feedbackSuccess" class="feedback-success-message hidden">
+                                <div class="text-center py-4">
+                                    <i class="fas fa-check-circle text-success feedback-success-icon" aria-hidden="true"></i>
+                                    <h4 class="mt-3 mb-2">Thank You for Your Feedback!</h4>
+                                    <p class="text-muted">We truly appreciate you taking the time to share your thoughts. Your feedback helps us serve you better.</p>
+                                    <button type="button" class="btn btn-outline-luxury mt-3" onclick="resetFeedbackForm()">Submit Another Feedback</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact form section -->
+        <section id="contact" class="contact-section">
+            <div class="container-lg">
+                <div class="section-header">
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p class="section-subtitle">We'd love to hear from you. Reach out anytime.</p>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-lg-6">
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label class="form-label" for="contactName">Your Name *</label>
+                                <input type="text" class="form-control" id="contactName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="contactEmail">Email Address *</label>
+                                <input type="email" class="form-control" id="contactEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="contactSubject">Subject *</label>
+                                <input type="text" class="form-control" id="contactSubject" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label" for="contactMessage">Message *</label>
+                                <textarea class="form-control" id="contactMessage" rows="6" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-luxury">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="contact-info">
+                            <div class="contact-item mb-5">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h5>Visit Us</h5>
+                                    <p>123 Beauty Lane, Luxury District<br>New Delhi, India 110001</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item mb-5">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h5>Call Us</h5>
+                                    <p>+923272177893<br>Mon-Sat: 10 AM - 8 PM</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item mb-5">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h5>Email Us</h5>
+                                    <p>hello@nailartpro.com<br>support@nailartpro.com</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-social">
+                                <h5 class="mb-3">Follow Us</h5>
+                                <div class="social-icons">
+                                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                                    <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="social-link" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Membership checkout popup -->
+    <div class="modal fade" id="membershipPaymentModal" tabindex="-1" aria-labelledby="membershipPaymentModalLabel">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <!-- Popup header -->
+                <div class="modal-header border-0 membership-modal-header">
+                    <div>
+                        <h5 class="modal-title membership-modal-text-primary" id="membershipPaymentModalLabel">
+                            <i class="fas fa-gem"></i>
+                            Upgrade to <span id="selectedPlanName">Premium</span> Membership
+                        </h5>
+                        <p class="text-muted mb-0 small"><i class="fas fa-spa me-1"></i>Complete your payment to unlock exclusive nail art benefits</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Popup content -->
+                <div class="modal-body">
+                    <!-- Selected plan details -->
+                    <div class="membership-payment-summary mb-4">
+                        <div class="alert border-0 membership-plan-summary-alert">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1 membership-plan-name"><i class="fas fa-palette me-2"></i><strong id="planNameDisplay">Premium Membership</strong></h6>
+                                    <small class="text-muted"><i class="fas fa-sync-alt me-1"></i>Monthly subscription with auto-renewal</small>
+                                </div>
+                                <div class="text-end">
+                                    <h4 class="mb-0 membership-plan-price">$<span id="planPriceDisplay">19.99</span></h4>
+                                    <small class="text-muted">per month</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment information form -->
+                    <form id="membershipPaymentForm">
+                        <!-- User details -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-user me-2"></i>Personal Information
+                            </h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="membershipName">Full Name *</label>
+                                    <input type="text" class="form-control" id="membershipName" placeholder="John Doe" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="membershipEmail">Email Address *</label>
+                                    <input type="email" class="form-control" id="membershipEmail" placeholder="john@example.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="membershipPhone">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="membershipPhone" placeholder="+1 (555) 123-4567" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="membershipCountry">Country *</label>
+                                    <select class="form-select" id="membershipCountry" required>
+                                        <option value="" selected disabled>Select your country</option>
+                                        <option value="US">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="PK">Pakistan</option>
+                                        <option value="IN">India</option>
+                                        <option value="UAE">UAE</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Address fields -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-map-marker-alt me-2"></i>Billing Address
+                            </h6>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label" for="membershipAddress">Street Address *</label>
+                                    <input type="text" class="form-control" id="membershipAddress" placeholder="123 Main Street" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="membershipCity">City *</label>
+                                    <input type="text" class="form-control" id="membershipCity" placeholder="New York" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="membershipPostal">Postal/ZIP Code *</label>
+                                    <input type="text" class="form-control" id="membershipPostal" placeholder="10001" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment options -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-credit-card me-2"></i>Payment Method
+                            </h6>
+                            <div class="payment-method-options">
+                                <!-- Card payment option -->
+                                <div class="payment-option-membership mb-3">
+                                    <input class="form-check-input" type="radio" name="membershipPayment" id="membershipCard" value="card" checked>
+                                    <label class="form-check-label w-100" for="membershipCard">
+                                        <span class="d-flex align-items-center">
+                                            <i class="fas fa-credit-card fa-2x text-primary me-3" aria-hidden="true"></i>
+                                            <span class="flex-grow-1">
+                                                <strong>Credit or Debit Card</strong>
+                                                <br><small class="text-muted">Visa, MasterCard, American Express</small>
+                                            </span>
+                                            <span class="payment-card-logos">
+                                                <i class="fab fa-cc-visa fa-2x text-primary" aria-hidden="true"></i>
+                                                <i class="fab fa-cc-mastercard fa-2x text-warning" aria-hidden="true"></i>
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <!-- Mobile payment option -->
+                                <div class="payment-option-membership mb-3">
+                                    <input class="form-check-input" type="radio" name="membershipPayment" id="membershipMobile" value="mobile">
+                                    <label class="form-check-label w-100" for="membershipMobile">
+                                        <span class="d-flex align-items-center">
+                                            <i class="fas fa-mobile-alt fa-2x text-success me-3" aria-hidden="true"></i>
+                                            <span class="flex-grow-1">
+                                                <strong>Mobile Wallet</strong>
+                                                <br><small class="text-muted">EasyPaisa, JazzCash, PayPal</small>
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card input fields -->
+                        <div id="membershipCardDetails" class="mb-4">
+                            <h6 class="fw-bold mb-3">Card Details</h6>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label" for="membershipCardNumber">Card Number *</label>
+                                    <input type="text" class="form-control" id="membershipCardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="membershipCardMonth">Expiry Month *</label>
+                                    <select class="form-select" id="membershipCardMonth">
+                                        <option value="" disabled selected>MM</option>
+                                        <option value="01">01</option>
+                                        <option value="02">02</option>
+                                        <option value="03">03</option>
+                                        <option value="04">04</option>
+                                        <option value="05">05</option>
+                                        <option value="06">06</option>
+                                        <option value="07">07</option>
+                                        <option value="08">08</option>
+                                        <option value="09">09</option>
+                                        <option value="10">10</option>
+                                        <option value="11">11</option>
+                                        <option value="12">12</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="membershipCardYear">Expiry Year *</label>
+                                    <select class="form-select" id="membershipCardYear">
+                                        <option value="" disabled selected>YYYY</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2026">2026</option>
+                                        <option value="2027">2027</option>
+                                        <option value="2028">2028</option>
+                                        <option value="2029">2029</option>
+                                        <option value="2030">2030</option>
+                                        <option value="2031">2031</option>
+                                        <option value="2032">2032</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="membershipCardCVV">CVV *</label>
+                                    <input type="text" class="form-control" id="membershipCardCVV" placeholder="123" maxlength="4">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label" for="membershipCardName">Cardholder Name *</label>
+                                    <input type="text" class="form-control" id="membershipCardName" placeholder="Name as shown on card">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mobile payment fields -->
+                        <div id="membershipMobileDetails" class="mb-4 hidden">
+                            <h6 class="fw-bold mb-3">Mobile Wallet Details</h6>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label" for="membershipWalletProvider">Select Wallet Provider *</label>
+                                    <select class="form-select" id="membershipWalletProvider">
+                                        <option value="" disabled selected>Choose provider</option>
+                                        <option value="EasyPaisa">EasyPaisa</option>
+                                        <option value="JazzCash">JazzCash</option>
+                                        <option value="PayPal">PayPal</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label" for="membershipWalletAccount">Mobile Number or Account Email *</label>
+                                    <input type="text" class="form-control" id="membershipWalletAccount" placeholder="03XX XXXXXXX or email@example.com">
+                                </div>
+                                <div class="col-12">
+                                    <div class="alert alert-info border-0">
+                                        <small><i class="fas fa-info-circle me-2"></i>You will receive a payment request on your registered account</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Agreement checkbox -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="membershipTerms" required>
+                                <label class="form-check-label" for="membershipTerms">
+                                    I agree to the <a href="#" class="text-decoration-none">Terms &amp; Conditions</a> and authorize NailArt Pro to charge my payment method monthly until I cancel. *
+                                </label>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="membershipAutoRenew" checked>
+                                <label class="form-check-label" for="membershipAutoRenew">
+                                    Enable auto-renewal (You can cancel anytime from your account settings)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Security info -->
+                        <div class="alert alert-success border-0 mb-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-shield-alt fa-2x me-3"></i>
+                                <div>
+                                    <strong>100% Secure Payment</strong>
+                                    <br><small>Your payment information is encrypted and secure. We never store your full card details.</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment total -->
+                        <div class="membership-final-summary mb-4">
+                            <div class="bg-light p-3 rounded">
+                                <h6 class="fw-bold mb-3">Payment Summary</h6>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Monthly Subscription:</span>
+                                    <span>$<span id="summaryMonthly">19.99</span></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Setup Fee:</span>
+                                    <span class="text-success">$0.00 <small>(Waived)</small></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Tax:</span>
+                                    <span id="summaryTax">$0.00</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <strong>Total Due Today:</strong>
+                                    <strong class="text-primary fs-5">$<span id="summaryTotal">19.99</span></strong>
+                                </div>
+                                <small class="text-muted d-block mt-2">
+                                    <i class="fas fa-info-circle me-1"></i>You'll be charged $<span id="summaryRecurring">19.99</span> monthly starting from next month
+                                </small>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Popup footer buttons -->
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2" aria-hidden="true"></i>Cancel
+                    </button>
+                    <button type="submit" form="membershipPaymentForm" class="btn btn-luxury btn-lg px-5" id="membershipPayBtn">
+                        <i class="fas fa-lock me-2" aria-hidden="true"></i>Complete Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Website footer -->
+    <footer class="footer-section">
+        <div class="container-lg">
+            <div class="row g-5 mb-5">
+                <div class="col-md-6 col-lg-3">
+                    <div class="footer-brand">
+                        <img src="./assets/images/navbar/logo.png" alt="Nail Art Gallery" class="footer-logo mb-3">
+                        <h5>Nail Art Gallery</h5>
+                        <p>Premium nail art &amp; beauty products crafted for luxury and elegance.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#shop" onclick="smoothScrollTo('shop'); return false;">Shop</a></li>
+                        <li><a href="#gallery" onclick="smoothScrollTo('gallery'); return false;">Gallery</a></li>
+                        <li><a href="#tutorials" onclick="smoothScrollTo('tutorials'); return false;">Tutorials</a></li>
+                        <li><a href="#care" onclick="smoothScrollTo('care'); return false;">Care Tips</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="footer-title">Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="#about" onclick="smoothScrollTo('about'); return false;">About Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+                        <li><a href="#contact" onclick="smoothScrollTo('contact'); return false;">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="footer-text">Subscribe for exclusive offers and new designs.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email" required aria-label="Email address">
+                        <button type="submit" aria-label="Subscribe to newsletter"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nail Art Gallery. All rights reserved. Crafted with passion for beauty.</p>
+                <div class="footer-bottom-links">
+                    <a href="privacy-policy.html">Privacy</a>
+                    <a href="terms-conditions.html">Terms</a>
+                    <a href="cookies-policy.html">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Our custom JavaScript -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
